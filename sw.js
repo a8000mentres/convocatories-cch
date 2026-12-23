@@ -1,5 +1,5 @@
 // La pàgina: primer la xarxa, i si no n'hi ha, l'última còpia. La resta: la còpia, i es renova per sota.
-const C='cch-1',BASE=['./','manifest.webmanifest','icona-192.png','icona-512.png','icona-180.png'];
+const C='cch-2',BASE=['./','manifest.webmanifest','icona-192.png','icona-512.png','icona-180.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(BASE)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('cch-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
