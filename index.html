@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ca"><head><meta charset="utf-8">
+<title>Convocatòries CCH +50</title>
+<meta name="claude:search" content="Calendari de convocatòries d'un equip veterà d'hoquei patins. A l'apartat Usuari es tria jugador i dorsal, i surten els seus pròxims partits: dia, hora, pista, rival, companys convocats i reserves. També té el calendari sencer amb les convocatòries i el recompte de partits per jugador. Demana la contrasenya de l'equip per obrir-se. Capçalera verda, samarretes verdes per als jugadors i blaves per als porters.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#016a27"><meta name="apple-mobile-web-app-title" content="CCH +50">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icona-192.png"><link rel="apple-touch-icon" href="icona-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..112,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#08150d);--ink:light-dark(#0c1f13,#eef7f0);--dim:light-dark(#4c6154,#a5bfae);--line:light-dark(#c9dacf,#27432f);--rink:light-dark(#016a27,#01571f);--kit:light-dark(#016a27,#078035);--gk:#1d5fe0;--gkt:light-dark(#1a53c4,#9dbeff);--mark:#ffd814;--markink:#17210f;--link:light-dark(#016a27,#8fe0a8);--track:light-dark(#e0ece4,#193222)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,4.5vw,40px);line-height:1.05;font-weight:800;font-stretch:112%}
+h2{font-size:clamp(24px,3.4vw,32px);line-height:1.1;font-weight:800}
+h3{font-size:15px}
+.band{padding:24px max(4vw,16px)}.in{max-width:1180px;margin:auto}
+button,summary,nav a{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+a{color:var(--link)}
+header{background:var(--rink);color:#fff}
+.top{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+nav{display:flex;gap:4px}
+nav a{color:#fff;text-decoration:none;padding:10px 14px;min-height:44px;border-radius:6px;font-weight:600}
+nav a[aria-current]{background:#fff;color:#016a27}
+#pick{padding-bottom:0}#board{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px;margin-top:0}
+#board button{background:none;border:0;color:var(--ink);padding:4px 0;font-weight:600;font-size:14px;line-height:1.2}
+.shirt{position:relative;display:block;max-width:104px;margin:auto}
+.shirt svg{display:block;width:100%;overflow:visible}
+.shirt b{position:absolute;inset:26% 21% 6%;display:grid;place-items:center;text-align:center;color:#fff;font-size:14px;line-height:1.05;font-weight:800;font-stretch:80%}
+.shirt b.n{font-size:36px;font-stretch:100%}
+.shirt path{fill:var(--kit)}.shirt .tr{fill:none;stroke:#fff;stroke-width:3}
+[aria-pressed=true] .shirt path:first-child{stroke:var(--mark);stroke-width:7;paint-order:stroke}[aria-pressed=true] .shirt .tr{stroke:var(--mark)}
+@media(max-width:600px){#board{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 4px}h1{font-size:25px}.shirt b{font-size:12.5px;inset:24% 23% 4%;font-stretch:75%}.shirt b.n{font-size:26px}#board button{font-size:13px}}
+.shirt.gk path:first-child{fill:var(--gk)}
+.hint{margin-top:12px;font-size:14px;color:var(--dim)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:start}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.next{border-top:6px solid var(--mark);padding-top:16px}
+.day{font-size:clamp(40px,7vw,64px);line-height:1;font-weight:800;font-stretch:90%;margin:6px 0 10px}
+.big{font-size:22px;font-weight:700;line-height:1.3}
+.dim{color:var(--dim)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.acts a,.seg button{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:6px;font-weight:600;text-decoration:none;background:none;color:var(--ink)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sq{display:grid;gap:12px 28px}
+.team{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.team button{border:0;border-radius:6px;min-height:44px;padding:6px 12px;font-weight:600;background:var(--rink);color:#fff}
+.team.r button{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.team button.me{background:var(--mark);color:var(--markink);box-shadow:none}
+.team button.gk{background:var(--gk);color:#fff}.team.r button.gk{background:none;color:var(--gkt);box-shadow:inset 0 0 0 1.5px var(--gkt)}.team button.gk.me{background:var(--gk);color:#fff;box-shadow:0 0 0 3px var(--mark)}
+.row.gk .bar i+i{background:var(--gk)}.row.gk button{color:var(--gkt)}
+.head{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.m{border-top:1px solid var(--line)}
+.m summary{list-style:none;display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0}
+.m summary::-webkit-details-marker{display:none}
+.d{text-align:center;line-height:1.1;font-size:14px}.d b{display:block;font-size:30px;font-weight:800}
+.m .t{font-weight:700;font-size:17px;line-height:1.25}.m .s{font-size:14px;color:var(--dim)}
+.tag{font-size:13px;font-weight:700;padding:3px 8px;border-radius:4px;white-space:nowrap;border:1.5px solid var(--line)}
+.tag.C{background:var(--mark);color:var(--markink);border-color:var(--mark)}
+.tag.P{border-style:dashed;border-color:var(--ink)}
+.body{padding:2px 0 18px 74px}
+.wide .sq{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+@media(max-width:600px){.body{padding-left:0}}
+.warn{border:1.5px dashed var(--ink);border-radius:6px;padding:10px 12px;margin:10px 0;font-size:15px}
+.old>summary{padding:14px 0;font-weight:700;min-height:44px;border-top:1px solid var(--line)}
+.mon{margin:26px 0 8px;font-size:20px;font-weight:800}
+.row{display:grid;grid-template-columns:100px minmax(0,1fr) 40px;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.row button{border:0;background:none;color:var(--link);font-weight:700;text-align:left;padding:0;min-height:44px}
+.bar{display:flex;height:26px;background:var(--track);border-radius:4px;overflow:hidden}
+.bar i{background:var(--mark)}.bar i+i{background:var(--rink)}
+.row small{display:block;font-size:14px;color:var(--dim);margin-top:3px}.row strong{text-align:right;font-size:22px}
+footer{font-size:14px;color:var(--dim);border-top:1px solid var(--line)}footer p{max-width:75ch;margin-bottom:6px}
+.lock{max-width:420px;margin:6vh auto}.lock h2{margin-bottom:8px}.lock form{display:grid;gap:12px;margin-top:18px}
+.lock input[type=password]{font:inherit;font-size:18px;min-height:48px;padding:8px 12px;border:1.5px solid var(--dim);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+.lock label{font-weight:600}.lock .ck{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:400}.ck input{width:22px;height:22px;accent-color:#016a27}
+.go{border:0;border-radius:6px;min-height:52px;padding:10px 22px;font-weight:800;font-size:18px;background:var(--mark);color:var(--markink)}
+.alt{border:1.5px solid currentColor;border-radius:6px;min-height:44px;padding:8px 14px;font-weight:600;background:none;color:inherit}
+.hello{display:flex;flex-wrap:wrap;gap:18px 26px;align-items:center}.hello .shirt{width:150px;max-width:150px;margin:0}.hello .shirt b{font-size:24px;inset:26% 21% 6%}.hello .shirt b.n{font-size:58px}
+.hello h2{margin-bottom:14px}.hello div{display:flex;flex-wrap:wrap;gap:10px}.hello div .alt{min-height:52px}.user{display:grid;gap:14px;max-width:460px}.user label{font-weight:600;display:grid;gap:6px;justify-items:start}
+.user input{font:inherit;font-size:30px;font-weight:800;width:104px;min-height:56px;text-align:center;border:1.5px solid var(--dim);border-radius:6px;background:var(--bg);color:var(--ink)}.user .go{justify-self:start}
+@media(max-width:600px){nav{gap:2px;margin:0 -6px}nav a{padding:10px 8px;font-size:15px}}
+</style></head><body>
+<header class="band"><div class="in">
+<div class="top"><h1>Convocatòries CCH +50</h1><nav id="nav" aria-label="Vistes" hidden><a href="#jugador">Els meus partits</a><a href="#partits">Partits</a><a href="#equip">Equip</a><a href="#usuari">Usuari</a></nav></div>
+</div></header>
+<section class="band" id="pick" hidden><div class="in"><div id="hello" hidden></div><div id="board" role="group" aria-label="Tria jugador"></div>
+<p class="hint" id="hint"></p>
+</div></section>
+<main class="band"><div class="in" id="view"></div><div class="in lock" id="lock" hidden><h2>Entra amb la contrasenya de l'equip</h2><p class="dim">Les dades estan xifrades i no es veuen sense contrasenya.</p><form id="pwform"><label for="pw">Contrasenya</label><input id="pw" type="password" autocomplete="current-password" autocapitalize="none" required><label class="ck"><input id="keep" type="checkbox" checked>Recorda-la en aquest dispositiu</label><button class="go" id="enter">Entra</button><p id="pwmsg" role="alert"></p></form></div></main>
+<footer class="band" id="foot" hidden><div class="in"><p>Dades del full «Convocatories CCH +50», copiades el <span id="copied"></span>. Els canvis fets després al full surten quan la pàgina s'actualitza, normalment a la nit.</p><p id="fixnote"></p></div></footer>
+
+<script>
+{
+const ENC={"it":600000,"salt":"BpRajqsGs/3tZ1jgQl3CJg==","iv":"cNtVhjJFdDuIRQyP","ct":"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"};
+const start=D=>{
+const DORSALS=D.dorsals,FIX=D.fix,GK=D.porters||[]; // dades desxifrades: full, dorsals i correccions de dates
+const MIN=6; // amb menys convocats, la convocatòria es dona per no tancada
+const US='FENIE ENERGIA CERDANYOLA CCH';
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const DOW=['diumenge','dilluns','dimarts','dimecres','dijous','divendres','dissabte'];
+const DC=['dg.','dl.','dt.','dc.','dj.','dv.','ds.'];
+const MES=['gener','febrer','març','abril','maig','juny','juliol','agost','setembre','octubre','novembre','desembre'];
+const deMes=m=>(/^[ao]/.test(MES[m])?"d'":'de ')+MES[m];
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const KEEP={HCSENTMENAT:'HC Sentmenat',GEIEG:'GEIEG',UEH:'UEH',UE:'UE',CE:'CE',HC:'HC',CCH:'CCH',A:'A',B:'B',DE:'de',"D'ESPORTS":"d'Esports"};
+const nice=s=>s.split(' ').map(w=>KEEP[w]||w[0]+w.slice(1).toLowerCase()).join(' ');
+const MAPQ={'PISTA THOR':'Pista Thor GEIEG Girona','LES FRANQUESES':'Club Hoquei Les Franqueses'};
+const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ /g,'-');
+const rows=D.csv.trim().split('\n').map(r=>r.split(','));
+const [fd,fh,fp,fj,fl,fv,fc]=rows,grid=rows.slice(7),P=grid.map(r=>r[0]);
+const M=fd.slice(1).map((raw,k)=>{const i=k+1,[d,m,y]=(FIX[raw]||raw).split('/').map(Number);
+ const by=v=>grid.filter(r=>r[i]===v).map(r=>r[0]),C=by('C');
+ return{raw,fixed:raw in FIX,date:new Date(y,m-1,d),h:fh[i],place:fp[i],j:nice(fj[i]),home:fc[i]==='CASA',rival:nice(fl[i]===US?fv[i]:fl[i]),C,R:by('R'),open:C.length<MIN}}).sort((a,b)=>a.date-b.date);
+const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const fut=M.filter(m=>m.date>=today),past=M.filter(m=>m.date<today);
+const st=(m,p)=>m.C.includes(p)?'C':m.open?'P':m.R.includes(p)?'R':'N',LBL={C:'Convocat',R:'Reserva',N:'No consta',P:'Per confirmar'};
+const when=m=>{const n=Math.round((m.date-today)/864e5);return n===0?'Avui':n===1?'Demà':`D'aquí a ${n} dies`};
+let LOC={};try{LOC=JSON.parse(localStorage.getItem('cch-dorsals'))||{}}catch{} // dorsals posats per l'usuari en aquest dispositiu
+const num=p=>DORSALS[p]??LOC[p]??'',lab=p=>(num(p)!==''?num(p)+' · ':'')+p;
+let me=null,mine=null,ask=false,all=false,where='tots',view='jugador';
+try{const s=localStorage.getItem('cch-jugador');if(P.includes(s))mine=s}catch{}
+
+const gkFirst=l=>[...l.filter(x=>GK.includes(x)),...l.filter(x=>!GK.includes(x))];
+const chips=(l,c,p)=>`<div class="team ${c}">${gkFirst(l).map(x=>`<button data-p="${esc(x)}" class="${GK.includes(x)?'gk ':''}${x===p?'me':''}">${GK.includes(x)?'Porter: ':''}${esc(lab(x))}</button>`).join('')}</div>`;
+const links=m=>{const z=n=>String(n).padStart(2,'0'),t=`${m.date.getFullYear()}${z(m.date.getMonth()+1)}${z(m.date.getDate())}T${m.h.replace(':','')}00`;
+ const cal='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:`Hoquei +50: ${m.home?'CCH - '+m.rival:m.rival+' - CCH'}`,dates:t+'/'+t,ctz:'Europe/Madrid',location:nice(m.place),details:m.j});
+ const map='https://www.google.com/maps/search/?'+new URLSearchParams({api:1,query:MAPQ[m.place]||nice(m.place)});
+ return`<div class="acts"><a href="${esc(map)}" target="_blank" rel="noopener">Busca la pista al mapa</a><a href="${esc(cal)}" target="_blank" rel="noopener">Afegeix a Google Calendar</a></div>`};
+const notes=m=>(m.open?`<p class="warn">Convocatòria per confirmar: al full només hi ha convocat ${esc(m.C.join(', ')||'ningú')}.</p>`:'')+(m.fixed?`<p class="warn">El full diu ${esc(m.raw)}. Aquí surt com a ${m.date.getFullYear()} perquè l'any sembla un error.</p>`:'');
+const squad=(m,p)=>`<div class="sq"><div><h3>Convocats (${m.C.length})</h3>${chips(m.C,'',p)}</div><div><h3>Reserves (${m.R.length})</h3>${chips(m.R,'r',p)}</div></div>`;
+const item=(m,p,open)=>{const s=p?st(m,p):m.open?'P':'';
+ return`<details class="m ${p?'':'wide'}" ${open?'open':''}><summary><span class="d">${DC[m.date.getDay()]}<b>${m.date.getDate()}</b>${MES[m.date.getMonth()].slice(0,3)}</span><span><span class="t">${esc(m.rival)}</span><br><span class="s">${m.h} · ${m.home?'Casa':'Fora'} · ${esc(nice(m.place))} · ${esc(m.j)}</span></span>${s?`<span class="tag ${s}">${LBL[s]}</span>`:'<span></span>'}</summary><div class="body">${notes(m)}${squad(m,p)}${links(m)}</div></details>`};
+const old=(l,p)=>l.length?`<details class="old"><summary>Partits anteriors (${l.length})</summary>${[...l].reverse().map(m=>item(m,p)).join('')}</details>`:'';
+
+const vJugador=()=>{
+ const n=fut.find(m=>st(m,me)==='C'),list=fut.filter(m=>m!==n&&(all||['C','P'].includes(st(m,me)))),wait=fut.filter(m=>st(m,me)==='P'&&(!n||m.date<n.date));
+ return`<div class="cols"><section class="next">${n?`<h2>${esc(lab(me))}: pròxim partit</h2><p class="day">${n.date.getDate()} ${deMes(n.date.getMonth())}</p><p class="big">${cap(DOW[n.date.getDay()])} a les ${n.h}, contra ${esc(n.rival)}</p><p class="big">${n.home?'A casa':'Fora'}: ${esc(nice(n.place))}</p><p class="dim">${when(n)} · ${esc(n.j)}</p>${wait.map(m=>`<p class="warn">Abans hi ha el partit ${[1,11].includes(m.date.getDate())?"de l'":'del '}${m.date.getDate()} ${deMes(m.date.getMonth())} contra ${esc(m.rival)}, amb la convocatòria per confirmar.</p>`).join('')}${notes(n)}${links(n)}${squad(n,me)}`:`<h2>${esc(lab(me))}: cap més convocatòria al full</h2>`}</section>
+<section><div class="head"><h2>${all?'Tots els altres partits':'Més convocatòries'}</h2><div class="seg"><button id="only" aria-pressed="${!all}">Convocat</button><button id="every" aria-pressed="${all}">Amb reserves</button></div></div>${list.map(m=>item(m,me)).join('')||'<p>Cap partit més.</p>'}${old(past.filter(m=>all||st(m,me)==='C'),me)}</section></div>`};
+const vUsuari=()=>mine?`<section class="user"><h2>Ets ${esc(mine)}${GK.includes(mine)?', porter':''}</h2>${DORSALS[mine]!==undefined?`<p class="big">Dorsal ${esc(DORSALS[mine])}</p>`:`<label for="dorsal">El teu dorsal<input id="dorsal" type="text" inputmode="numeric" maxlength="2" autocomplete="off" value="${esc(num(mine))}"></label><p class="dim">El número es desa només en aquest dispositiu.</p>`}<button class="go" id="yes">Endavant</button></section>`:'<h2>Qui ets?</h2><p class="dim">Tria la teva samarreta i aquest dispositiu ho recordarà.</p>';
+const vPartits=()=>{const f=m=>where==='tots'||m.home===(where==='casa');let last=-1;
+ return`<div class="head"><h2>Pròxims partits i convocatòries</h2><div class="seg">${['tots','casa','fora'].map(w=>`<button id="w-${w}" data-w="${w}" aria-pressed="${w===where}">${cap(w)}</button>`).join('')}</div></div>${fut.filter(f).map(m=>{const k=m.date.getMonth(),h=k!==last?`<p class="mon">${cap(MES[k])} ${m.date.getFullYear()}</p>`:'';last=k;return h+item(m,'',true)}).join('')||'<p>No queden partits.</p>'}${old(past.filter(f))}`};
+const vEquip=()=>`<div class="head"><h2>Convocatòries per jugador</h2></div><p class="dim" style="margin-bottom:12px">Groc, partits ja passats. Verd, els que queden (blau, si és porter). El calendari té ${M.length} partits.</p>${gkFirst(P).map(p=>{const c=M.filter(m=>m.C.includes(p)),a=c.filter(m=>m.date<today).length,h=c.filter(m=>m.home).length;
+ return`<div class="row ${GK.includes(p)?'gk':''}"><button data-p="${esc(p)}">${esc(lab(p))}${GK.includes(p)?'<small>Porter</small>':''}</button><div><div class="bar"><i style="width:${a/M.length*100}%"></i><i style="width:${(c.length-a)/M.length*100}%"></i></div><small>${a} passats, ${c.length-a} pendents · ${h} a casa, ${c.length-h} fora</small></div><strong>${c.length}</strong></div>`}).join('')}`;
+
+const shirt=p=>`<span class="shirt ${GK.includes(p)?'gk':''}"><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M33 4 L4 20 L13 46 L23 41 V89 H77 V41 L87 46 L96 20 L67 4 Q50 18 33 4Z"/><path class="tr" d="M33 4 Q50 18 67 4 M7 29 L18 24 M93 29 L82 24"/></svg><b class="${num(p)!==''?'n':''}">${esc(num(p)!==''?num(p):p)}</b></span>${num(p)!==''?esc(p):''}`;
+const board=()=>{$('board').innerHTML=gkFirst(P).map(p=>`<button data-b="${esc(p)}" aria-label="${esc(lab(p))}${GK.includes(p)?', porter':''}" aria-pressed="${p===mine}">${shirt(p)}</button>`).join('')};
+const draw=()=>{const hi=view==='jugador'&&ask,u=view==='usuari';
+ $('hello').hidden=!hi;$('board').hidden=$('hint').hidden=!u;$('view').hidden=hi;$('pick').hidden=!(hi||u);
+ $('hello').innerHTML=hi?`<div class="hello">${shirt(mine).replace(/<\/span>[^<]*$/,'</span>')}<section><h2>${num(mine)!==''?`Ets el ${esc(num(mine))}, ${esc(mine)}?`:`Ets ${esc(mine)}?`}</h2><div><button class="go" id="yes">Endavant</button><button class="alt" id="no">No, tria un altre dorsal</button></div></section></div>`:'';
+ board();
+ $('view').innerHTML=hi?'':{jugador:vJugador,partits:vPartits,equip:vEquip,usuari:vUsuari}[view]();
+ document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+view&&(view!=='jugador'||me===mine)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))};
+const route=()=>{const h=location.hash.slice(1),p=P.find(x=>slug(x)===h);if(h)ask=false;
+ view=['partits','equip','usuari'].includes(h)?h:'jugador';me=p||mine;if(view==='jugador'&&!me)view='usuari';draw()};
+const go=h=>{if(location.hash===h)route();else location.hash=h;scrollTo(0,0)};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.b){mine=b.dataset.b;try{localStorage.setItem('cch-jugador',mine)}catch{}draw();return $('board').querySelector('[aria-pressed=true]').focus({preventScroll:true})}
+ if(b.dataset.p)return go('#'+slug(b.dataset.p));
+ if(b.id==='yes')return go('#'+slug(mine));
+ if(b.id==='no')return go('#usuari');
+ if(b.dataset.w)where=b.dataset.w;else if(b.id==='only')all=false;else if(b.id==='every')all=true;else return;
+ const id=b.id;draw();$(id)?.focus()});
+document.addEventListener('input',e=>{if(e.target.id!=='dorsal')return;
+ const v=e.target.value=e.target.value.replace(/\D/g,'');if(v)LOC[mine]=v;else delete LOC[mine];
+ try{localStorage.setItem('cch-dorsals',JSON.stringify(LOC))}catch{}board()});
+document.addEventListener('keydown',e=>{if(e.target.id==='dorsal'&&e.key==='Enter')$('yes').click()});
+addEventListener('hashchange',route);
+ask=!!mine;
+$('hint').textContent=P.every(p=>DORSALS[p]!==undefined)?'Toca el teu dorsal.':'Toca la teva samarreta. El full no porta els dorsals: posa el teu aquí sota.';
+$('fixnote').textContent=M.filter(m=>m.fixed).map(m=>`${m.j}: el full diu ${m.raw} i aquí es tracta com a ${m.date.getFullYear()}.`).join(' ');
+$('copied').textContent=D.copied;
+$('nav').hidden=$('foot').hidden=false;$('lock').hidden=true;
+route();
+};
+// Contrasenya: PBKDF2 + AES-GCM. Sense la clau, la pàgina només conté text xifrat.
+const by=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),el=i=>document.getElementById(i),KEY='cch-clau';
+const open=async raw=>{const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+ return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:by(ENC.iv)},k,by(ENC.ct))))};
+const derive=async p=>new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:by(ENC.salt),iterations:ENC.it},await crypto.subtle.importKey('raw',new TextEncoder().encode(p.trim().toLowerCase().replace(/[\s-]/g,'')),'PBKDF2',false,['deriveBits']),256));
+el('pwform').addEventListener('submit',async e=>{e.preventDefault();el('pwmsg').textContent='Comprovant…';el('enter').disabled=true;
+ let raw,D;try{raw=await derive(el('pw').value);D=await open(raw)}catch(x){el('pwmsg').textContent=self.crypto?.subtle?'La contrasenya no és correcta.':'Aquest navegador no pot obrir la pàgina xifrada.';el('enter').disabled=false;el('pw').select();return}
+ try{el('keep').checked?localStorage.setItem(KEY,btoa(String.fromCharCode(...raw))):localStorage.removeItem(KEY)}catch{}
+ el('pw').value='';start(D)});
+(async()=>{let D;try{const s=localStorage.getItem(KEY);if(s)D=await open(by(s))}catch{}D?start(D):el('lock').hidden=false})();
+}
+</script><script>navigator.serviceWorker?.register('sw.js').catch(()=>{})</script></body></html>
